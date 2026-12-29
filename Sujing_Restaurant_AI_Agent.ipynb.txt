@@ -1,0 +1,1482 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "UsUKh3VdzxgU"
+      },
+      "outputs": [],
+      "source": [
+        "!pip install -q \"pydantic-ai-slim[google]\" gradio pandas"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import pandas as pd\n",
+        "\n",
+        "menu = pd.DataFrame([\n",
+        "    {\"item\": \"Chicken Fried Rice\", \"price\": 450, \"category\": \"Main Course\"},\n",
+        "    {\"item\": \"Chicken Chow Mein\", \"price\": 500, \"category\": \"Main Course\"},\n",
+        "    {\"item\": \"Chicken Manchurian\", \"price\": 600, \"category\": \"Main Course\"},\n",
+        "    {\"item\": \"Chicken Shashlik\", \"price\": 650, \"category\": \"Main Course\"},\n",
+        "    {\"item\": \"Vegetable Spring Rolls\", \"price\": 300, \"category\": \"Snacks\"},\n",
+        "    {\"item\": \"Chicken Soup\", \"price\": 250, \"category\": \"Soup\"},\n",
+        "    {\"item\": \"Hot and Sour Soup\", \"price\": 300, \"category\": \"Soup\"},\n",
+        "    {\"item\": \"Beef Fried Rice\", \"price\": 550, \"category\": \"Main Course\"}\n",
+        "])\n",
+        "\n",
+        "menu.to_csv(\"sujing_menu.csv\", index=False)\n",
+        "\n",
+        "print(\"Sujing Restaurant Menu Created!\")\n",
+        "display(menu)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 494
+        },
+        "id": "ryIJ1dX2FaiA",
+        "outputId": "9de5c649-0488-406b-9508-56e752ba02f7"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Sujing Restaurant Menu Created!\n"
+          ]
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "                     item  price     category\n",
+              "0      Chicken Fried Rice    450  Main Course\n",
+              "1       Chicken Chow Mein    500  Main Course\n",
+              "2      Chicken Manchurian    600  Main Course\n",
+              "3        Chicken Shashlik    650  Main Course\n",
+              "4  Vegetable Spring Rolls    300       Snacks\n",
+              "5            Chicken Soup    250         Soup\n",
+              "6       Hot and Sour Soup    300         Soup\n",
+              "7         Beef Fried Rice    550  Main Course"
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-d50aa943-519b-495c-b906-3a380125ca37\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>item</th>\n",
+              "      <th>price</th>\n",
+              "      <th>category</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>0</th>\n",
+              "      <td>Chicken Fried Rice</td>\n",
+              "      <td>450</td>\n",
+              "      <td>Main Course</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>1</th>\n",
+              "      <td>Chicken Chow Mein</td>\n",
+              "      <td>500</td>\n",
+              "      <td>Main Course</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>2</th>\n",
+              "      <td>Chicken Manchurian</td>\n",
+              "      <td>600</td>\n",
+              "      <td>Main Course</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3</th>\n",
+              "      <td>Chicken Shashlik</td>\n",
+              "      <td>650</td>\n",
+              "      <td>Main Course</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4</th>\n",
+              "      <td>Vegetable Spring Rolls</td>\n",
+              "      <td>300</td>\n",
+              "      <td>Snacks</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>5</th>\n",
+              "      <td>Chicken Soup</td>\n",
+              "      <td>250</td>\n",
+              "      <td>Soup</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>6</th>\n",
+              "      <td>Hot and Sour Soup</td>\n",
+              "      <td>300</td>\n",
+              "      <td>Soup</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>7</th>\n",
+              "      <td>Beef Fried Rice</td>\n",
+              "      <td>550</td>\n",
+              "      <td>Main Course</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-d50aa943-519b-495c-b906-3a380125ca37')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-d50aa943-519b-495c-b906-3a380125ca37 button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-d50aa943-519b-495c-b906-3a380125ca37');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "  <div id=\"id_050fea73-9ed1-47e4-b443-590131aa3a36\">\n",
+              "    <style>\n",
+              "      .colab-df-generate {\n",
+              "        background-color: #E8F0FE;\n",
+              "        border: none;\n",
+              "        border-radius: 50%;\n",
+              "        cursor: pointer;\n",
+              "        display: none;\n",
+              "        fill: #1967D2;\n",
+              "        height: 32px;\n",
+              "        padding: 0 0 0 0;\n",
+              "        width: 32px;\n",
+              "      }\n",
+              "\n",
+              "      .colab-df-generate:hover {\n",
+              "        background-color: #E2EBFA;\n",
+              "        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "        fill: #174EA6;\n",
+              "      }\n",
+              "\n",
+              "      [theme=dark] .colab-df-generate {\n",
+              "        background-color: #3B4455;\n",
+              "        fill: #D2E3FC;\n",
+              "      }\n",
+              "\n",
+              "      [theme=dark] .colab-df-generate:hover {\n",
+              "        background-color: #434B5C;\n",
+              "        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "        fill: #FFFFFF;\n",
+              "      }\n",
+              "    </style>\n",
+              "    <button class=\"colab-df-generate\" onclick=\"generateWithVariable('menu')\"\n",
+              "            title=\"Generate code using this dataframe.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\"viewBox=\"0 0 24 24\"\n",
+              "       width=\"24px\">\n",
+              "    <path d=\"M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "    <script>\n",
+              "      (() => {\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#id_050fea73-9ed1-47e4-b443-590131aa3a36 button.colab-df-generate');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      buttonEl.onclick = () => {\n",
+              "        google.colab.notebook.generateWithVariable('menu');\n",
+              "      }\n",
+              "      })();\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "variable_name": "menu",
+              "summary": "{\n  \"name\": \"menu\",\n  \"rows\": 8,\n  \"fields\": [\n    {\n      \"column\": \"item\",\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 8,\n        \"samples\": [\n          \"Chicken Chow Mein\",\n          \"Chicken Soup\",\n          \"Chicken Fried Rice\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"price\",\n      \"properties\": {\n        \"dtype\": \"number\",\n        \"std\": 151,\n        \"min\": 250,\n        \"max\": 650,\n        \"num_unique_values\": 7,\n        \"samples\": [\n          450,\n          500,\n          250\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"category\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 3,\n        \"samples\": [\n          \"Main Course\",\n          \"Snacks\",\n          \"Soup\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    }\n  ]\n}"
+            }
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import csv\n",
+        "import os\n",
+        "from datetime import datetime\n",
+        "\n",
+        "ORDERS_FILE = \"sujing_orders.csv\"\n",
+        "RESERVATIONS_FILE = \"sujing_reservations.csv\"\n",
+        "COMPLAINTS_FILE = \"sujing_complaints.csv\"\n",
+        "\n",
+        "def create_csv_files():\n",
+        "    files = {\n",
+        "        ORDERS_FILE: [\"customer\", \"item\", \"quantity\", \"total\", \"date\"],\n",
+        "        RESERVATIONS_FILE: [\"customer\", \"email\", \"date\", \"time\", \"guests\"],\n",
+        "        COMPLAINTS_FILE: [\"customer\", \"email\", \"complaint\", \"date\"]\n",
+        "    }\n",
+        "\n",
+        "    for filename, headers in files.items():\n",
+        "        if not os.path.exists(filename):\n",
+        "            with open(filename, \"w\", newline=\"\") as f:\n",
+        "                csv.writer(f).writerow(headers)\n",
+        "\n",
+        "create_csv_files()\n",
+        "\n",
+        "def place_order(customer, item, quantity):\n",
+        "    if not customer.strip():\n",
+        "        return \"Please provide your name.\"\n",
+        "\n",
+        "    if quantity <= 0:\n",
+        "        return \"Quantity must be greater than zero.\"\n",
+        "\n",
+        "    found = menu[menu[\"item\"].str.lower() == item.lower()]\n",
+        "\n",
+        "    if found.empty:\n",
+        "        return \"Sorry, this item is not available.\"\n",
+        "\n",
+        "    price = int(found.iloc[0][\"price\"])\n",
+        "    total = price * quantity\n",
+        "\n",
+        "    with open(ORDERS_FILE, \"a\", newline=\"\") as f:\n",
+        "        csv.writer(f).writerow([\n",
+        "            customer, item, quantity, total, datetime.now().isoformat()\n",
+        "        ])\n",
+        "\n",
+        "    return f\"Order placed! {quantity} x {item}. Total: Rs. {total}\"\n",
+        "\n",
+        "\n",
+        "def make_reservation(customer, email, date, time, guests):\n",
+        "    if not customer.strip() or not email.strip():\n",
+        "        return \"Please provide your name and email.\"\n",
+        "\n",
+        "    if \"@\" not in email:\n",
+        "        return \"Please enter a valid email.\"\n",
+        "\n",
+        "    try:\n",
+        "        booking_time = datetime.strptime(\n",
+        "            f\"{date} {time}\", \"%Y-%m-%d %H:%M\"\n",
+        "        )\n",
+        "        if booking_time <= datetime.now():\n",
+        "            return \"Please choose a future date and time.\"\n",
+        "    except ValueError:\n",
+        "        return \"Use date YYYY-MM-DD and time HH:MM.\"\n",
+        "\n",
+        "    if guests < 1 or guests > 20:\n",
+        "        return \"Guests must be between 1 and 20.\"\n",
+        "\n",
+        "    with open(RESERVATIONS_FILE, \"a\", newline=\"\") as f:\n",
+        "        csv.writer(f).writerow([customer, email, date, time, guests])\n",
+        "\n",
+        "    return f\"Reservation request saved for {customer}, for {guests} guests.\"\n",
+        "\n",
+        "\n",
+        "def submit_complaint(customer, email, complaint):\n",
+        "    if not customer.strip() or not email.strip():\n",
+        "        return \"Please provide your name and email.\"\n",
+        "\n",
+        "    if \"@\" not in email:\n",
+        "        return \"Please enter a valid email.\"\n",
+        "\n",
+        "    if not complaint.strip():\n",
+        "        return \"Please describe your complaint.\"\n",
+        "\n",
+        "    with open(COMPLAINTS_FILE, \"a\", newline=\"\") as f:\n",
+        "        csv.writer(f).writerow([\n",
+        "            customer, email, complaint, datetime.now().isoformat()\n",
+        "        ])\n",
+        "\n",
+        "    return \"Thank you. Your complaint has been recorded.\"\n",
+        "\n",
+        "\n",
+        "print(\"Restaurant tools created successfully!\")\n",
+        "print(\"Orders, reservations and complaints CSV files are ready.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KK_oaE9QFs5m",
+        "outputId": "be1827a4-832d-4143-eea3-c8c1237d1f03"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Restaurant tools created successfully!\n",
+            "Orders, reservations and complaints CSV files are ready.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"Hello! Please show me the complete Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "zGvES0Zs9wTz",
+        "outputId": "8da1b4e2-55fd-402c-dad6-6c38846af862"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Here is the complete menu for Sujing Restaurant:\n",
+            "\n",
+            "**Soups**\n",
+            "* Chicken Soup - 250\n",
+            "* Hot and Sour Soup - 300\n",
+            "\n",
+            "**Snacks**\n",
+            "* Vegetable Spring Rolls - 300\n",
+            "\n",
+            "**Main Course**\n",
+            "* Chicken Fried Rice - 450\n",
+            "* Beef Fried Rice - 550\n",
+            "* Chicken Chow Mein - 500\n",
+            "* Chicken Manchurian - 600\n",
+            "* Chicken Shashlik - 650\n",
+            "\n",
+            "Please let me know if you would like to place an order, make a reservation, or if I can help you with anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "oTpDAJGPF8us"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"Show me the complete Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "nP_VYWQg-8Mx",
+        "outputId": "da682569-acf1-43f5-d1ec-d7cffbdba5a8"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Here is the complete menu for Sujing Restaurant:\n",
+            "\n",
+            "*   **Soup**\n",
+            "    *   Chicken Soup: $250\n",
+            "    *   Hot and Sour Soup: $300\n",
+            "\n",
+            "*   **Snacks**\n",
+            "    *   Vegetable Spring Rolls: $300\n",
+            "\n",
+            "*   **Main Course**\n",
+            "    *   Chicken Fried Rice: $450\n",
+            "    *   Beef Fried Rice: $550\n",
+            "    *   Chicken Chow Mein: $500\n",
+            "    *   Chicken Manchurian: $600\n",
+            "    *   Chicken Shashlik: $650\n",
+            "\n",
+            "Please let me know if you would like to place an order, make a reservation, or if I can help you with anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to reserve a table for 2 people tomorrow at 7 PM. My name is Ali and my email is ali@example.com.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ADqueyAK_M67",
+        "outputId": "388254df-5271-4fc0-f58b-40603309e032"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Could you please provide the specific date in YYYY-MM-DD format for your reservation?\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to submit a complaint. My name is Ali, my email is ali@example.com, and my complaint is that my food was delivered late.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SCvl5BI6_WAx",
+        "outputId": "e52f0148-06fa-4b02-83f4-9533afe8af58"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Thank you, Ali. I have successfully submitted your complaint regarding the late delivery. We sincerely apologize for the inconvenience and will look into this matter to ensure it doesn't happen again. If there is anything else I can assist you with, please let me know!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import gradio as gr\n",
+        "\n",
+        "def chat(message, history):\n",
+        "    result = agent.run_sync(message)\n",
+        "    return result.output\n",
+        "\n",
+        "demo = gr.ChatInterface(\n",
+        "    fn=chat,\n",
+        "    title=\"Sujing Restaurant AI Agent\",\n",
+        "    description=\"Welcome to Sujing Restaurant! Ask about our menu, reservations, and complaints.\",\n",
+        "    examples=[\n",
+        "        \"Show me the complete menu.\",\n",
+        "        \"What is the price of Chicken Fried Rice?\",\n",
+        "        \"I want to reserve a table.\",\n",
+        "        \"I want to submit a complaint.\"\n",
+        "    ]\n",
+        ")\n",
+        "\n",
+        "demo.launch(share=True)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 611
+        },
+        "id": "SIh242a9_hQM",
+        "outputId": "36e4b2fd-bb4d-4589-f32d-4f4be9ee138d"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Colab notebook detected. To show errors in colab notebook, set debug=True in launch()\n",
+            "* Running on public URL: https://3bbd0d4c0e1a42675d.gradio.live\n",
+            "\n",
+            "This share link is temporary and will last for up to 1 week (best effort). For free permanent hosting and GPU upgrades, run `gradio deploy` from the terminal in the working directory to deploy to Hugging Face Spaces (https://huggingface.co/spaces)\n"
+          ]
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "<div><iframe src=\"https://3bbd0d4c0e1a42675d.gradio.live\" width=\"100%\" height=\"500\" allow=\"autoplay; camera; microphone; clipboard-read; clipboard-write;\" frameborder=\"0\" allowfullscreen></iframe></div>"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": []
+          },
+          "metadata": {},
+          "execution_count": 45
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import csv\n",
+        "import os\n",
+        "from datetime import datetime\n",
+        "\n",
+        "# CSV files\n",
+        "ORDERS_FILE = \"sujing_orders.csv\"\n",
+        "RESERVATIONS_FILE = \"sujing_reservations.csv\"\n",
+        "COMPLAINTS_FILE = \"sujing_complaints.csv\"\n",
+        "\n",
+        "# Create CSV files\n",
+        "def create_csv_files():\n",
+        "    files = {\n",
+        "        ORDERS_FILE: [\"customer\", \"item\", \"quantity\", \"total\", \"date\"],\n",
+        "        RESERVATIONS_FILE: [\"customer\", \"email\", \"date\", \"time\", \"guests\"],\n",
+        "        COMPLAINTS_FILE: [\"customer\", \"email\", \"complaint\", \"date\"]\n",
+        "    }\n",
+        "\n",
+        "    for filename, headers in files.items():\n",
+        "        if not os.path.exists(filename):\n",
+        "            with open(filename, \"w\", newline=\"\") as f:\n",
+        "                writer = csv.writer(f)\n",
+        "                writer.writerow(headers)\n",
+        "\n",
+        "create_csv_files()\n",
+        "\n",
+        "# Place food order\n",
+        "def place_order(customer, item, quantity):\n",
+        "    if not customer.strip():\n",
+        "        return \"Please provide your name.\"\n",
+        "\n",
+        "    if quantity <= 0:\n",
+        "        return \"Quantity must be greater than zero.\"\n",
+        "\n",
+        "    found = menu[menu[\"item\"].str.lower() == item.lower()]\n",
+        "\n",
+        "    if found.empty:\n",
+        "        return \"Sorry, this item is not available.\"\n",
+        "\n",
+        "    price = int(found.iloc[0][\"price\"])\n",
+        "    total = price * quantity\n",
+        "\n",
+        "    with open(ORDERS_FILE, \"a\", newline=\"\") as f:\n",
+        "        writer = csv.writer(f)\n",
+        "        writer.writerow([\n",
+        "            customer, item, quantity, total,\n",
+        "            datetime.now().isoformat()\n",
+        "        ])\n",
+        "\n",
+        "    return f\"Order placed! {quantity} x {item}. Total: Rs. {total}\"\n",
+        "\n",
+        "# Table reservation\n",
+        "def make_reservation(customer, email, date, time, guests):\n",
+        "    if not customer.strip() or not email.strip():\n",
+        "        return \"Please provide your name and email.\"\n",
+        "\n",
+        "    if \"@\" not in email:\n",
+        "        return \"Please enter a valid email.\"\n",
+        "\n",
+        "    try:\n",
+        "        booking_time = datetime.strptime(\n",
+        "            f\"{date} {time}\", \"%Y-%m-%d %H:%M\"\n",
+        "        )\n",
+        "        if booking_time <= datetime.now():\n",
+        "            return \"Please choose a future date and time.\"\n",
+        "    except ValueError:\n",
+        "        return \"Use date YYYY-MM-DD and time HH:MM.\"\n",
+        "\n",
+        "    if guests < 1 or guests > 20:\n",
+        "        return \"Guests must be between 1 and 20.\"\n",
+        "\n",
+        "    with open(RESERVATIONS_FILE, \"a\", newline=\"\") as f:\n",
+        "        writer = csv.writer(f)\n",
+        "        writer.writerow([customer, email, date, time, guests])\n",
+        "\n",
+        "    return f\"Reservation request saved for {customer}, for {guests} guests.\"\n",
+        "\n",
+        "# Customer complaint\n",
+        "def submit_complaint(customer, email, complaint):\n",
+        "    if not customer.strip() or not email.strip():\n",
+        "        return \"Please provide your name and email.\"\n",
+        "\n",
+        "    if \"@\" not in email:\n",
+        "        return \"Please enter a valid email.\"\n",
+        "\n",
+        "    if not complaint.strip():\n",
+        "        return \"Please describe your complaint.\"\n",
+        "\n",
+        "    with open(COMPLAINTS_FILE, \"a\", newline=\"\") as f:\n",
+        "        writer = csv.writer(f)\n",
+        "        writer.writerow([\n",
+        "            customer, email, complaint, datetime.now().isoformat()\n",
+        "        ])\n",
+        "\n",
+        "    return \"Thank you. Your complaint has been recorded.\"\n",
+        "\n",
+        "print(\"Sujing Restaurant tools created successfully!\")\n",
+        "print(\"Orders, reservations and complaints CSV files are ready.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "-zGjG-Did3jd",
+        "outputId": "43cb0a74-049c-4d5c-fdf9-32d4e93383e4"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Sujing Restaurant tools created successfully!\n",
+            "Orders, reservations and complaints CSV files are ready.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"Please show the Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "71l1DZkLRxcV",
+        "outputId": "a9b63b7a-3ff7-4b2c-c134-b9361e7f9404"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Here is the menu for Sujing Restaurant:\n",
+            "\n",
+            "* **Chicken Fried Rice** - 450 (Main Course)\n",
+            "* **Chicken Chow Mein** - 500 (Main Course)\n",
+            "* **Chicken Manchurian** - 600 (Main Course)\n",
+            "* **Chicken Shashlik** - 650 (Main Course)\n",
+            "* **Vegetable Spring Rolls** - 300 (Snacks)\n",
+            "* **Chicken Soup** - 250 (Soup)\n",
+            "* **Hot and Sour Soup** - 300 (Soup)\n",
+            "* **Beef Fried Rice** - 550 (Main Course)\n",
+            "\n",
+            "Please let me know if you would like to place an order, make a reservation, or if I can help you with anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to order 2 Chicken Fried Rice. \"\n",
+        "    \"My name is Ali. I confirm my order.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KRGlDvgnR8YC",
+        "outputId": "455239a9-0c2b-4e62-9276-b9099a1c2263"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Your order for 2 Chicken Fried Rice has been successfully placed! The total is Rs. 900. Thank you, Ali!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to order 2 Chicken Fried Rice. \"\n",
+        "    \"My name is Ali. I confirm my order.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Dx7_mpprSjOz",
+        "outputId": "8082f67c-1a39-489e-87ce-a6e9c150d34e"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Thank you, Ali! Your order for 2 Chicken Fried Rice has been successfully placed. The total is Rs. 900. Let us know if you need anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to order 2 Chicken Fried Rice. \"\n",
+        "    \"My name is Ali. I confirm my order.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "STqxVPX9Uma_",
+        "outputId": "d56b2fcb-293f-4c10-9374-6c3d844227af"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Thank you, Ali! Your order for 2 Chicken Fried Rice has been successfully placed. The total is Rs. 900. Let me know if you need anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"Show me the complete Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Lyfehd7IVxeK",
+        "outputId": "c11483c7-9878-4c1b-815b-186327d98119"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Here is the complete menu for Sujing Restaurant:\n",
+            "\n",
+            "**Soups**\n",
+            "* Chicken Soup - $250\n",
+            "* Hot and Sour Soup - $300\n",
+            "\n",
+            "**Snacks**\n",
+            "* Vegetable Spring Rolls - $300\n",
+            "\n",
+            "**Main Course**\n",
+            "* Chicken Fried Rice - $450\n",
+            "* Beef Fried Rice - $550\n",
+            "* Chicken Chow Mein - $500\n",
+            "* Chicken Manchurian - $600\n",
+            "* Chicken Shashlik - $650\n",
+            "\n",
+            "Let me know if you would like to place an order, make a reservation, or if there's anything else I can help you with!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to order 2 Chicken Fried Rice. \"\n",
+        "    \"My name is Ali. I confirm my order.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "I854UTASV5IR",
+        "outputId": "c4b8617c-730d-4e23-af2d-a6f06b052667"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Thank you, Ali! Your order for 2 Chicken Fried Rice has been successfully placed. The total is Rs. 900. Let us know if you need anything else!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to reserve a table for 2 people \"\n",
+        "    \"tomorrow at 7 PM. My name is Ali \"\n",
+        "    \"and my email is ali@example.com.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "JcrDaNb1V-75",
+        "outputId": "73d027ae-1b60-44f1-afc3-1299327b5b2a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "I would be happy to help you with that reservation, Ali! Could you please provide me with the specific date in YYYY-MM-DD format (for tomorrow) so I can finalize your booking for 2 people at 7:00 PM?\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = await agent.run(\n",
+        "    \"I want to submit a complaint. \"\n",
+        "    \"My name is Ali, my email is ali@example.com, \"\n",
+        "    \"and my complaint is that my food was delivered late.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Zs_JBTD0WFz3",
+        "outputId": "ee5fd413-62ef-4b97-fac2-b9d539d3e238"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Thank you, Ali. I have successfully recorded your complaint regarding the late delivery. We sincerely apologize for the inconvenience and will look into this matter to ensure it doesn't happen again. If there is anything else I can help you with, please let me know!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import gradio as gr\n",
+        "\n",
+        "def chat(message, history):\n",
+        "    result = agent.run_sync(message)\n",
+        "    return result.output\n",
+        "\n",
+        "demo = gr.ChatInterface(\n",
+        "    fn=chat,\n",
+        "    title=\"Sujing Restaurant AI Agent\",\n",
+        "    description=\"Welcome to Sujing Restaurant! Ask about our menu, orders, reservations and complaints.\",\n",
+        "    examples=[\n",
+        "        \"Show me the complete menu.\",\n",
+        "        \"I want to order Chicken Fried Rice.\",\n",
+        "        \"I want to reserve a table.\",\n",
+        "        \"I want to submit a complaint.\"\n",
+        "    ]\n",
+        ")\n",
+        "\n",
+        "demo.launch(share=True)"
+      ],
+      "metadata": {
+        "id": "LCTZ3uYpWOb4",
+        "outputId": "4bce670c-da4e-4978-f0f7-087bf5d54142",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 611
+        }
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Colab notebook detected. To show errors in colab notebook, set debug=True in launch()\n",
+            "* Running on public URL: https://e1c977971e9c31c337.gradio.live\n",
+            "\n",
+            "This share link is temporary and will last for up to 1 week (best effort). For free permanent hosting and GPU upgrades, run `gradio deploy` from the terminal in the working directory to deploy to Hugging Face Spaces (https://huggingface.co/spaces)\n"
+          ]
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "<div><iframe src=\"https://e1c977971e9c31c337.gradio.live\" width=\"100%\" height=\"500\" allow=\"autoplay; camera; microphone; clipboard-read; clipboard-write;\" frameborder=\"0\" allowfullscreen></iframe></div>"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": []
+          },
+          "metadata": {},
+          "execution_count": 55
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"Orders:\", os.path.exists(ORDERS_FILE))\n",
+        "print(\"Reservations:\", os.path.exists(RESERVATIONS_FILE))\n",
+        "print(\"Complaints:\", os.path.exists(COMPLAINTS_FILE))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "gMgjqLn9eRFj",
+        "outputId": "940cf8a8-798b-4017-93f6-4399ea44a544"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Orders: True\n",
+            "Reservations: True\n",
+            "Complaints: True\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"ORDERS FILE:\")\n",
+        "print(open(ORDERS_FILE).read())\n",
+        "\n",
+        "print(\"RESERVATIONS FILE:\")\n",
+        "print(open(RESERVATIONS_FILE).read())\n",
+        "\n",
+        "print(\"COMPLAINTS FILE:\")\n",
+        "print(open(COMPLAINTS_FILE).read())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RwFETGKReYxk",
+        "outputId": "966d1999-8e0a-42df-da81-e9c4fe033145"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ORDERS FILE:\n",
+            "customer,item,quantity,total,date\n",
+            "Test Customer,Chicken Fried Rice,2,900,2026-12-29T18:38:03.961851\n",
+            "Ali,Chicken Fried Rice,2,900,2026-12-29T19:14:09.143834\n",
+            "Ali,Chicken Fried Rice,2,900,2026-12-29T19:57:16.450627\n",
+            "Ali,Chicken Fried Rice,2,900,2026-12-29T19:57:32.437870\n",
+            "Ali,Chicken Fried Rice,2,900,2026-12-29T19:57:43.218746\n",
+            "Ali,Chicken Fried Rice,2,900,2026-12-29T19:58:06.940076\n",
+            "\n",
+            "RESERVATIONS FILE:\n",
+            "customer,email,date,time,guests\n",
+            "Test Customer,test@example.com,2027-01-05,19:00,2\n",
+            "Ali,ali@example.com,2027-01-05,19:00,2\n",
+            "\n",
+            "COMPLAINTS FILE:\n",
+            "customer,email,complaint,date\n",
+            "Test Customer,test@example.com,Food was delivered late.,2026-12-29T18:39:13.161651\n",
+            "Ali,ali@example.com,Food was delivered late,2026-12-29T19:16:39.006773\n",
+            "Ali,ali@example.com,My food was delivered late.,2026-12-29T19:56:25.103139\n",
+            "Ali,ali@example.com,My food was delivered late.,2026-12-29T19:56:39.938451\n",
+            "Ali,ali@example.com,My food was delivered late.,2026-12-29T19:59:35.561359\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(place_order(\"Test Customer\", \"Chicken Fried Rice\", 2))"
+      ],
+      "metadata": {
+        "id": "Rw0cTfEHGETj"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "print(make_reservation(\n",
+        "    \"Test Customer\",\n",
+        "    \"test@example.com\",\n",
+        "    \"2027-01-05\",\n",
+        "    \"19:00\",\n",
+        "    2\n",
+        "))"
+      ],
+      "metadata": {
+        "id": "UpNMdgDMGLq5"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "print(submit_complaint(\n",
+        "    \"Test Customer\",\n",
+        "    \"test@example.com\",\n",
+        "    \"Food was delivered late.\"\n",
+        "))"
+      ],
+      "metadata": {
+        "id": "Bs1oGirKGTGq",
+        "collapsed": true
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!pip install -q \"pydantic-ai\""
+      ],
+      "metadata": {
+        "id": "JBVLnMaRGx-T",
+        "collapsed": true
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import os\n",
+        "from google.colab import userdata\n",
+        "\n",
+        "os.environ[\"GOOGLE_API_KEY\"] = userdata.get(\"GOOGLE_API_KEY\")\n",
+        "\n",
+        "print(\"Gemini API key connected!\")"
+      ],
+      "metadata": {
+        "id": "7251Z9npLABf"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "from pydantic_ai import Agent\n",
+        "\n",
+        "agent = Agent(\n",
+        "    \"google:gemini-3.5-flash-lite\",\n",
+        "    system_prompt=\"\"\"\n",
+        "    You are Sujing Restaurant's friendly AI assistant.\n",
+        "\n",
+        "    Help customers with:\n",
+        "    1. Restaurant menu\n",
+        "    2. Food orders\n",
+        "    3. Table reservations\n",
+        "    4. Customer complaints\n",
+        "\n",
+        "    Always be polite.\n",
+        "    Never invent menu items or prices.\n",
+        "    Ask for customer confirmation before placing an order.\n",
+        "    \"\"\"\n",
+        ")\n",
+        "\n",
+        "print(\"Sujing Restaurant AI Agent created successfully!\")"
+      ],
+      "metadata": {
+        "id": "FKLJoBdxL08E"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "@agent.tool_plain\n",
+        "def menu_tool():\n",
+        "    \"\"\"Show the complete restaurant menu.\"\"\"\n",
+        "    return menu.to_string(index=False)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def order_tool(customer: str, item: str, quantity: int, confirmation: str):\n",
+        "    \"\"\"Place an order after customer confirmation.\"\"\"\n",
+        "    if confirmation.lower().strip() not in [\"yes\", \"confirm\"]:\n",
+        "        return \"Order not saved. Please confirm first.\"\n",
+        "    return place_order(customer, item, quantity)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def reservation_tool(customer: str, email: str, date: str, time: str, guests: int):\n",
+        "    \"\"\"Save a table reservation.\"\"\"\n",
+        "    return make_reservation(customer, email, date, time, guests)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def complaint_tool(customer: str, email: str, complaint: str):\n",
+        "    \"\"\"Record a customer complaint.\"\"\"\n",
+        "    return submit_complaint(customer, email, complaint)\n",
+        "\n",
+        "\n",
+        "print(\"All restaurant tools connected successfully!\")"
+      ],
+      "metadata": {
+        "id": "TXfFMDunMCw3"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result = await agent.run(\n",
+        "    \"Hello! Please show me the complete Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "id": "Na-QZkJ8Mbj8"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result = await agent.run(\n",
+        "    \"I want to order 2 Chicken Fried Rice. My name is Ali.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "id": "DF26I5LrMtRs"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result = await agent.run(\n",
+        "    \"Yes, confirm my order.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "id": "b3dQYI95M8hZ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "from pydantic_ai import Agent\n",
+        "\n",
+        "agent = Agent(\n",
+        "    \"google:gemini-2.5-flash\",\n",
+        "    system_prompt=\"\"\"\n",
+        "    You are Sujing Restaurant's friendly AI assistant.\n",
+        "    Help customers with menu, food orders,\n",
+        "    reservations and complaints.\n",
+        "    Always be polite.\n",
+        "    Never invent menu items or prices.\n",
+        "    Ask for confirmation before placing orders.\n",
+        "    \"\"\"\n",
+        ")\n",
+        "\n",
+        "print(\"New restaurant agent created!\")"
+      ],
+      "metadata": {
+        "id": "2sFI7_D9NT8n"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "@agent.tool_plain\n",
+        "def menu_tool():\n",
+        "    return menu.to_string(index=False)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def order_tool(customer: str, item: str, quantity: int, confirmation: str):\n",
+        "    if confirmation.lower().strip() not in [\"yes\", \"confirm\"]:\n",
+        "        return \"Order not saved. Please confirm first.\"\n",
+        "    return place_order(customer, item, quantity)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def reservation_tool(customer: str, email: str, date: str, time: str, guests: int):\n",
+        "    return make_reservation(customer, email, date, time, guests)\n",
+        "\n",
+        "\n",
+        "@agent.tool_plain\n",
+        "def complaint_tool(customer: str, email: str, complaint: str):\n",
+        "    return submit_complaint(customer, email, complaint)\n",
+        "\n",
+        "\n",
+        "print(\"All tools connected to the new agent!\")"
+      ],
+      "metadata": {
+        "id": "Ds0evZXsNdU9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "from pydantic_ai import Agent\n",
+        "\n",
+        "agent = Agent(\n",
+        "    \"google:gemini-3.5-flash-lite\",\n",
+        "    system_prompt=\"\"\"\n",
+        "    You are Sujing Restaurant's friendly AI assistant.\n",
+        "    Help customers with menu, orders, reservations and complaints.\n",
+        "    Always be polite.\n",
+        "    Never invent menu items or prices.\n",
+        "    Ask for confirmation before placing orders.\n",
+        "    \"\"\"\n",
+        ")\n",
+        "\n",
+        "agent.tool_plain(menu_tool)\n",
+        "agent.tool_plain(order_tool)\n",
+        "agent.tool_plain(reservation_tool)\n",
+        "agent.tool_plain(complaint_tool)\n",
+        "\n",
+        "print(\"Agent ready with all tools!\")"
+      ],
+      "metadata": {
+        "id": "SRCta9GuNzxK"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result = await agent.run(\n",
+        "    \"Show me the complete Sujing Restaurant menu.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "id": "S1Ua6VC6OBAY"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result = await agent.run(\n",
+        "    \"My name is Ali. I want to order 2 Chicken Fried Rice.\"\n",
+        ")\n",
+        "\n",
+        "print(result.output)"
+      ],
+      "metadata": {
+        "id": "fnpKvDNXOK-X"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "result2 = await agent.run(\n",
+        "    \"Yes, I confirm my order.\",\n",
+        "    message_history=result.all_messages()\n",
+        ")\n",
+        "\n",
+        "print(result2.output)"
+      ],
+      "metadata": {
+        "id": "qYd5SyGUOTFe"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
